@@ -23,6 +23,13 @@
   --green:#1f7a4d; --green-l:#e6f4ec;
   --amber:#8a6d1f; --amber-l:#fbf3dd;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --floor:#e8e8e8; --paper:#ffffff; --cab1:#6696bb; --cab2:#396282;
+  --lab-bg:#fff3e0; --lab-edge:#ef6c00; --lab-cell:#ddd; --lab-even:#f1f5f9; --tinta:#0a0a14;
+  --card-a:#eef1f7; --card-b:#e6eaf2; --rim:rgba(255,255,255,.95); --cline:rgba(18,30,70,.13);
+  --sh-near:0 1px 1px rgba(20,28,45,.12),0 2px 3px rgba(20,28,45,.07);
+  --sh-far:0 4px 8px -3px rgba(20,28,45,.16); --sh-up:0 7px 12px -5px rgba(20,28,45,.24);
+  --title-3d:0 1px 0 #c9d3e6,0 2px 0 #b3bfd8,0 3px 2px rgba(20,40,90,.16);
+  --serif:"Times New Roman",Times,serif; --sans:Arial,Helvetica,sans-serif;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -195,6 +202,33 @@ details.cannot p{margin:11px 0 0;line-height:1.55}
 #rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
 #rail::-webkit-scrollbar-thumb:hover{background:var(--ink3)}
 #rail::-webkit-scrollbar-track{background:transparent}
+/* ---- December 2026 layout: the frame of the blueprint labs.  Blue header bar with white pill
+   buttons, grey floor, white paper, and every panel in the lab box (orange paper, dark edge).
+   Overrides only: geometry, stickiness and the narrow-screen rules above are unchanged. ---- */
+body{background:var(--floor)}
+#top{background:linear-gradient(180deg,var(--cab1) 0,var(--cab2));backdrop-filter:none;border-bottom:0;
+     box-shadow:0 2px 6px rgba(0,0,0,.25);color:#fff}
+#top .name,#top .name a{font:1.15rem "Lucida Grande",Arial,Helvetica,sans-serif;color:#fff;
+     text-shadow:1px 2px 0 rgba(0,0,0,.8)}
+#top .name::before{content:"🧭 ";text-shadow:none}
+#top .name a:hover{color:#fff}
+#top .model{color:#eaf2f8}
+#top button,#top button.ghost{font:13px Helvetica,Arial,sans-serif;border:1px solid rgba(255,255,255,.75);
+     background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:.3em .85em;
+     text-shadow:1px 2px 0 rgba(0,0,0,.8)}
+#top button:hover{background:rgba(255,255,255,.3);color:#fff}
+#topCaveat{color:#f3f7fa}
+#topCaveat b{color:#ffd9b8}
+.wrap{background:var(--paper);max-width:1240px}
+.card{background:var(--lab-bg);border:0;border-left:6px solid var(--tinta);border-radius:9px;
+      box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{font:600 17px/1.35 var(--serif);text-transform:none;letter-spacing:0;color:var(--tinta)}
+button{border-color:var(--lab-edge);border-radius:14px}
+button:hover{background:#fff8f0}
+#rail a{font-family:var(--sans)}
+#rail a.on{background:var(--lab-bg);border-color:var(--lab-edge);color:var(--tinta)}
+.stat,.verdict,details.cannot{box-shadow:0 1px 3px rgba(0,0,0,.06)}
+@media(max-width:959px){#top .name{flex:1 1 100%}}
 #rail a{display:block;padding:8px 11px;border-radius:8px;text-decoration:none;color:var(--ink2);
         font-size:13.5px;border:1px solid transparent}
 #rail a:hover{background:#fff;border-color:var(--line)}

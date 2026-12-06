@@ -433,23 +433,28 @@ def status_chip(part):
 
 
 def series_table(parts, changes, depth=0):
+    # Cards, as on the papers index of the user site: the whole card opens the paper page, the
+    # DOI pill stays its own link to the record.  One hue per part, spread around the wheel.
     root = "../" * depth
-    rows = []
-    for p in parts:
+    cards = []
+    for i, p in enumerate(parts):
         n = p["numeral"]
         cnt = sum(1 for c in changes if c["part"] == n)
-        doi = (f'<a href="https://doi.org/{p["doi"]}">{p["doi"]}</a>' if p["doi"]
-               else '<span style="color:var(--ink3)">not yet deposited</span>')
-        rows.append(
-            f'<tr><td class="num">{n}</td>'
-            f'<td><a href="{root}papers/{SLUG[n]}/index.html">{html.escape(title_of(p))}</a><br>'
-            f'<span style="font-size:13px;color:var(--ink3)">{doi}</span></td>'
-            f'<td>{status_chip(p)}<br>'
-            f'<span style="font-size:12.5px;color:var(--ink3)">'
-            f'{cnt} change{"s" if cnt != 1 else ""}</span></td></tr>')
-    return ('<table><thead><tr><th style="width:44px">part</th><th>paper</th>'
-            f'<th style="width:118px">record</th></tr></thead><tbody>{"".join(rows)}'
-            '</tbody></table>')
+        doi = (f'<a class="pill" href="https://doi.org/{p["doi"]}" title="{p["doi"]}">🗄️ Zenodo</a>'
+               if p["doi"] else '<span>not yet deposited</span>')
+        date = (f'<time datetime="{html.escape(p["date"])}">{html.escape(p["date"])}</time>'
+                if p.get("date") else "")
+        cards.append(
+            f'<article class="pcard" style="--h:{(198 + 37 * i) % 360}">'
+            f'<p class="ptop"><span class="pnum">PART {n}</span>{date}</p>'
+            f'<h3><a href="{root}papers/{SLUG[n]}/index.html">{html.escape(title_of(p))}</a></h3>'
+            f'<p class="pfoot">{status_chip(p)}{doi}'
+            f'<span>{cnt} change{"s" if cnt != 1 else ""}</span></p>'
+            + (f'<details class="more"><summary>Show more</summary>'
+               f'<div class="abstract">{p["abstract_html"]}</div></details>'
+               if p.get("abstract_html") else "")
+            + '</article>')
+    return f'<div class="pgrid">{"".join(cards)}</div>'
 
 
 def entry_html(c, depth, with_part=True):

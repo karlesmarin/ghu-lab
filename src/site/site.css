@@ -7,6 +7,10 @@
  * the app must not feel they have left the site.  The tokens are duplicated rather than shared
  * because the app is a single self-contained file by decision (DESIGN.md D1) and may not link a
  * stylesheet — so this file is the copy, and _test_site.py checks the two palettes agree.
+ *
+ * December 2026 layout: the frame of the blueprint labs (blue header bar, grey floor, white paper,
+ * serif text) and the cards of karlesmarin.github.io/papers/ (soft grey-blue relief, a coloured
+ * stripe on top, pill links).  Colours that carry meaning (chips, severities) are unchanged.
  */
 :root{
   --ink:#16202a; --ink2:#4a5b6a; --ink3:#7d8c99;
@@ -16,45 +20,65 @@
   --green:#1f7a4d; --green-l:#e6f4ec;
   --amber:#8a6d1f; --amber-l:#fbf3dd;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --floor:#e8e8e8; --paper:#ffffff; --cab1:#6696bb; --cab2:#396282;
+  --lab-bg:#fff3e0; --lab-edge:#ef6c00; --lab-cell:#ddd; --lab-even:#f1f5f9; --tinta:#0a0a14;
+  --card-a:#eef1f7; --card-b:#e6eaf2; --rim:rgba(255,255,255,.95); --cline:rgba(18,30,70,.13);
+  --sh-near:0 1px 1px rgba(20,28,45,.12),0 2px 3px rgba(20,28,45,.07);
+  --sh-far:0 4px 8px -3px rgba(20,28,45,.16); --sh-up:0 7px 12px -5px rgba(20,28,45,.24);
+  --title-3d:0 1px 0 #c9d3e6,0 2px 0 #b3bfd8,0 3px 2px rgba(20,40,90,.16);
+  --serif:"Times New Roman",Times,serif; --sans:Arial,Helvetica,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 /* Flex column so the footer sits at the bottom of a short page instead of halfway up it — the
  * editions page is two paragraphs long and looked unfinished without this. */
-body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh;
-     display:flex;flex-direction:column;
-     font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif}
+body{margin:0;background:var(--floor);color:var(--ink);min-height:100vh;
+     display:flex;flex-direction:column;font:17px/1.55 var(--serif)}
 a{color:var(--blue);text-underline-offset:2px}
 a:hover{color:var(--rust)}
 code{font:13.5px/1.4 var(--mono);background:#eef3f6;padding:1px 5px;border-radius:4px}
 .lc{text-transform:none}                       /* Greek stays lower-case: uppercased, eta is an H */
 
-/* ------------------------------------------------------------------ frame */
-.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:9}
-.top .in{max-width:920px;margin:0 auto;padding:11px 22px;display:flex;align-items:baseline;
-         gap:18px;flex-wrap:wrap}
-.top .brand{font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.top nav{display:flex;gap:16px;font-size:14px;margin-left:auto;flex-wrap:wrap}
-.top nav a{text-decoration:none;color:var(--ink2)}
-.top nav a:hover,.top nav a[aria-current]{color:var(--blue-d);text-decoration:underline}
-main{max-width:920px;margin:0 auto;padding:34px 22px 70px;width:100%;flex:1}
-footer{border-top:1px solid var(--line);background:#fff}
-footer .in{max-width:920px;margin:0 auto;padding:20px 22px 34px;font-size:13.5px;color:var(--ink3)}
+/* ------------------------------------------------------------------ frame: the blueprint bar */
+.top{position:sticky;top:0;z-index:9;color:#fff;background:linear-gradient(180deg,var(--cab1) 0,var(--cab2));
+     box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.top .in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;
+         gap:10px 18px;flex-wrap:wrap}
+.top .brand{font:1.2rem "Lucida Grande",Arial,Helvetica,sans-serif;color:#fff;text-decoration:none;
+            text-shadow:1px 2px 0 rgba(0,0,0,.8);white-space:nowrap}
+.top .brand::before{content:"🧭 ";text-shadow:none}
+.top nav{display:flex;gap:6px;font:13px Helvetica,Arial,sans-serif;margin-left:auto;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);
+           border-radius:999px;padding:.22em .85em;text-shadow:1px 2px 0 rgba(0,0,0,.8);white-space:nowrap}
+.top nav a:hover{background:rgba(255,255,255,.3);color:#fff}
+.top nav a[aria-current]{background:#fff;color:#1f4e79;text-shadow:none;font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:30px 28px 60px;width:100%;flex:1;background:var(--paper)}
+footer{background:var(--paper)}
+footer .in{max-width:1100px;margin:0 auto;padding:16px 28px 30px;font-size:14px;color:var(--ink3);
+           border-top:1px solid var(--line);text-align:justify}
 
 /* ------------------------------------------------------------------ type */
-h1{font-size:29px;line-height:1.24;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink2);
-   margin:40px 0 13px;font-weight:650}
-h3{font-size:18px;margin:26px 0 8px;font-weight:650;letter-spacing:-.01em}
+h1{font-size:31px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px;font-weight:700;color:#0f2f48;
+   text-shadow:var(--title-3d)}
+h2{font:600 19px/1.3 var(--serif);color:#0f2f48;margin:38px 0 13px;padding-bottom:4px;
+   border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:26px 0 8px;font-weight:650}
 p{margin:0 0 14px}
-.lead{font-size:18.5px;line-height:1.55;color:var(--ink2);margin:0 0 20px}
+.lead{font-size:19px;line-height:1.5;color:var(--ink2);margin:0 0 20px;text-align:justify}
 .sub{font-size:14px;color:var(--ink3);margin:0 0 26px}
 ul,ol{margin:0 0 14px;padding-left:22px}
 li{margin:0 0 7px}
 
 /* ------------------------------------------------------------------ pieces */
-.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:17px 19px;
-      margin:0 0 15px}
+/* The relief card of the papers index: grey-blue gradient, a rim of light on top, short shadows,
+ * and a coloured stripe.  --h (a hue) can be set per card. */
+.card,.door,.entry,.record,.pcard{position:relative;border-radius:16px;
+  background:linear-gradient(170deg,var(--card-a) 0%,var(--card-b) 100%);
+  border:1px solid var(--cline);border-top-color:var(--rim);
+  box-shadow:inset 0 1px 0 var(--rim),var(--sh-near),var(--sh-far)}
+.card::before,.door::before,.entry::before,.pcard::before{content:"";position:absolute;inset:0 0 auto;height:5px;
+  border-radius:16px 16px 0 0;background:linear-gradient(90deg,hsl(var(--h,198) 70% 42%),hsl(calc(var(--h,198) + 35) 70% 50%))}
+.card{padding:19px 20px 16px;margin:0 0 15px}
 .chip{font:600 11px/1 var(--mono);letter-spacing:.04em;padding:5px 9px;border-radius:99px;
       border:1px solid transparent;text-transform:uppercase;white-space:nowrap;display:inline-block}
 .chip.thm{background:var(--green-l);color:var(--green);border-color:#bfe0cd}
@@ -63,64 +87,103 @@ li{margin:0 0 7px}
 .chip.unk{background:#fff;color:var(--ink2);border-color:var(--line)}
 .chip.bad{background:#fdecec;color:#9b2226;border-color:#f2c9c9}
 
-.doors{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:0 0 10px}
-.door{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);
-      border-radius:11px;padding:19px 20px}
-.door:hover{border-color:var(--blue);box-shadow:0 1px 0 var(--blue-l)}
-.door b{display:block;font-size:17px;margin:0 0 6px;color:var(--blue-d)}
-.door span{font-size:14.5px;color:var(--ink2)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 10px}
+.door{display:block;text-decoration:none;color:inherit;padding:21px 20px 17px;transition:transform .15s,box-shadow .15s}
+.door:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--rim),var(--sh-near),var(--sh-up)}
+.door b{display:block;font-size:19px;margin:0 0 6px;color:#0f2f48;text-shadow:var(--title-3d)}
+.door span{font-size:15.5px;color:var(--ink2)}
+
+/* The series as cards, like the papers index.  The whole card is the link to the paper page; the
+ * DOI pill sits above that layer so it stays its own link. */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:0 0 16px}
+.pcard{padding:19px 19px 15px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.pcard:hover,.pcard:focus-within{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--rim),var(--sh-near),var(--sh-up)}
+.pcard .ptop{display:flex;align-items:center;gap:8px;margin:0 0 7px;font:13px var(--sans);color:var(--ink3)}
+.pcard .pnum{font:700 13px var(--sans);color:hsl(var(--h,198) 70% 34%);letter-spacing:.04em}
+.pcard .ptop time{margin-left:auto;font-variant-numeric:tabular-nums}
+.pcard h3{font-size:18.5px;line-height:1.25;margin:0 0 10px;text-shadow:var(--title-3d);flex:1}
+.pcard h3 a{color:var(--tinta);text-decoration:none}
+.pcard h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.pcard h3 a:hover{color:var(--blue-d)}
+.pcard .pfoot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:13px var(--sans);color:var(--ink3)}
+.pcard .more{position:relative;z-index:1;margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--cline)}
+.pcard .more summary{display:inline-flex;align-items:center;gap:5px;cursor:pointer;list-style:none;
+  font:500 13px/1 var(--sans);color:var(--blue-d);padding:6px 11px;border-radius:999px;border:1px solid var(--cline);
+  background:linear-gradient(180deg,#fff,#edf1f8);box-shadow:inset 0 1px 0 var(--rim),0 1px 2px rgba(0,0,0,.10)}
+.pcard .more summary::-webkit-details-marker{display:none}
+.pcard .more summary::after{content:"▾";font-size:11px}
+.pcard .more[open] summary::after{content:"▴"}
+.pcard .more .abstract{margin-top:10px;font-size:15px}
+.pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:5px;font:500 13px/1 var(--sans);
+      color:#1d2a4c;text-decoration:none;padding:6px 11px;border-radius:999px;border:1px solid var(--cline);
+      background:linear-gradient(180deg,#fff,#edf1f8);box-shadow:inset 0 1px 0 var(--rim),0 1px 2px rgba(0,0,0,.10)}
+.pill:hover{color:var(--blue-d);border-color:var(--blue)}
 
 /* A wide table on a phone pushes the whole document sideways, and the overflow is off the edge of
  * a screenshot, so it is invisible to every check that looks at a picture.  The build wraps every
  * table in this, and shoot_site.mjs measures the document against the viewport to prove it. */
 .tw{overflow-x:auto;margin:0 0 14px;-webkit-overflow-scrolling:touch}
 .tw table{margin:0;min-width:min(100%,420px)}
-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 14px}
-th{text-align:left;font-weight:650;color:var(--ink2);font-size:11.5px;text-transform:uppercase;
-   letter-spacing:.05em;padding:8px 9px;border-bottom:1px solid var(--line)}
-td{padding:9px;border-bottom:1px solid #f0f4f7;vertical-align:top}
+/* tables of the blueprint labs: ruled cells, alternate rows */
+table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px;background:#fff}
+th{text-align:left;font-weight:700;color:var(--ink);font-size:14px;padding:5px 9px;
+   border:1px solid var(--lab-cell);background:#fff}
+td{padding:6px 9px;border:1px solid var(--lab-cell);vertical-align:top}
+tbody tr:nth-child(even)>td{background:var(--lab-even)}
 td.num{font:13px/1.4 var(--mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-.warn{border-left:4px solid var(--rust);background:var(--rust-l);border-radius:0 9px 9px 0;
-      padding:14px 17px;margin:0 0 20px}
+/* boxes: the lab box of the blueprints (orange paper, dark edge) for notes, rust for warnings */
+.warn{border-left:6px solid var(--rust);background:var(--rust-l);border-radius:9px;
+      padding:13px 17px;margin:0 0 20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .warn b{display:block;margin:0 0 4px}
-.note{border-left:4px solid var(--blue);background:var(--blue-l);border-radius:0 9px 9px 0;
-      padding:14px 17px;margin:0 0 20px}
+.note{border-left:6px solid var(--tinta);background:var(--lab-bg);border-radius:9px;
+      padding:13px 17px;margin:0 0 20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 
 /* the record banner on a paper page: the honest device, so it is the first thing read */
-.record{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:0 0 22px;background:#fff}
-.record .row{display:flex;gap:14px;padding:12px 17px;font-size:14px;align-items:baseline;
+.record{overflow:hidden;margin:0 0 22px}
+.record .row{display:flex;gap:14px;padding:12px 17px;font-size:15px;align-items:baseline;
              flex-wrap:wrap}
-.record .row+.row{border-top:1px solid var(--line)}
+.record .row+.row{border-top:1px solid var(--cline)}
 .record .k{font:650 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;
            color:var(--ink3);min-width:158px}
-.record .frozen{background:#fcfdfe}
-.record .living{background:var(--blue-l)}
+.record .frozen{background:transparent}
+.record .living{background:rgba(232,242,246,.75)}
 
-.entry{border:1px solid var(--line);border-radius:11px;background:#fff;padding:16px 19px;margin:0 0 14px}
+.entry{padding:18px 19px 15px;margin:0 0 15px}
 .entry .hd{display:flex;gap:11px;align-items:baseline;flex-wrap:wrap;margin:0 0 9px}
 .entry .dt{font:600 12.5px/1 var(--mono);color:var(--ink3)}
-.entry h3{margin:6px 0 10px;font-size:16.5px}
+.entry h3{margin:6px 0 10px;font-size:18px;text-shadow:var(--title-3d)}
 .entry dl{margin:0;display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 12px}
-.entry dt{font:650 11px/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
-.entry dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.entry dt{font:650 11px/1.9 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.entry dd{margin:0;min-width:0;overflow-wrap:anywhere;text-align:justify}
 .entry dd p:last-child{margin-bottom:0}
 .sev-note{color:var(--ink2)}
 .sev-extension{color:var(--green)}
 .sev-correction{color:var(--rust)}
 .sev-withdrawal{color:#9b2226}
 
-.abstract{font-size:15.5px;color:var(--ink2)}
+.abstract{font-size:16.5px;color:var(--ink2);text-align:justify}
 .abstract p{margin:0 0 12px}
 .abstract strong{color:var(--ink)}
 
-.dl{display:grid;grid-template-columns:170px 1fr;gap:7px 14px;font-size:14.5px;margin:0 0 16px}
-.dl dt{font:650 11px/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.dl{display:grid;grid-template-columns:170px 1fr;gap:7px 14px;font-size:15.5px;margin:0 0 16px}
+.dl dt{font:650 11px/1.9 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
 .dl dd{margin:0}
 
+@media (max-width:760px){
+  .top{position:relative}
+  .top .in{padding:6px 8px;gap:6px}
+  .top .brand{flex:1 1 100%;font-size:1.05rem}
+  .top nav{margin-left:0;gap:5px}
+  .top nav a{font-size:12px;padding:.18em .6em}
+  main{padding:18px 12px 40px}
+  footer .in{padding:14px 12px 24px}
+}
 @media (max-width:640px){
   .doors{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
   .dl,.entry dl{grid-template-columns:minmax(0,1fr);gap:2px}
   .record .k{min-width:0}
-  h1{font-size:24px}
+  h1{font-size:25px}
+  .lead,.abstract,.entry dd,footer .in{text-align:left}
 }

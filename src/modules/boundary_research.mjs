@@ -11,6 +11,7 @@ import { nrEigen } from './neutrino_ring.mjs';
 import { gmrModel, gmrValidateSelection } from './matched_profiles.mjs';
 import { ncxModel } from './neutral_complex.mjs';
 import { zisModel } from './z_isolation.mjs';
+import { wcrModel } from './w_current.mjs';
 
 export const BRX_VERSION='1.3.0';
 export const BRX_SOURCES=[
@@ -115,7 +116,7 @@ export function brxLandscape(maxStrength=4,steps=24){
   return {maxStrength,steps,strengths,theta,roots,masses:roots.map(k=>theta.map(t=>Math.hypot(k,t/(2*Math.PI)))),
     colorRange:[0,Math.SQRT1_2],scope:'Lightest paired periodic branch, dimensionless mR; sampled values, no fitted surface.'};
 }
-export function brxDefaults(){return {strength:1,theta:.2,profileMass:1,generations:3,leptonSign:-1,insertion:3,viewMode:0,viewAngle:35,matchedProbe:0,neutralBranch:0,neutralPoint:1};}
+export function brxDefaults(){return {strength:1,theta:.2,profileMass:1,generations:3,leptonSign:-1,insertion:3,viewMode:0,viewAngle:35,matchedProbe:0,neutralBranch:0,neutralPoint:1,wCurrentAngle:1,wCurrentWall:1,wCurrentSource:2};}
 export function brxValidate(input={}){
   const p={...brxDefaults(),...input};
   brxNumberRange(p.strength,0,100,'kappa^2 L');brxNumberRange(p.theta,0,Math.PI,'Wilson theta');
@@ -126,6 +127,7 @@ export function brxValidate(input={}){
   gmrValidateSelection({probe:p.matchedProbe});
   ncxModel(p.neutralBranch);
   zisModel(p.neutralPoint);
+  wcrModel(p.wCurrentAngle,p.wCurrentWall,p.wCurrentSource);
   return p;
 }
 export function brxModel(input={}){
@@ -137,6 +139,7 @@ export function brxModel(input={}){
     matchedProfiles:gmrModel({probe:p.matchedProbe}),
     neutralComplex:ncxModel(p.neutralBranch),
     neutralIsolation:zisModel(p.neutralPoint),
+    wCurrent:wcrModel(p.wCurrentAngle,p.wCurrentWall,p.wCurrentSource),
     landscape:brxLandscape(Math.max(4,p.strength)),
     atTheta:{unpaired:p.theta/(2*Math.PI),paired:Math.hypot(roots[0].kR,p.theta/(2*Math.PI))},
     values:{firstPairedRoot:{value:roots[0].kR,status:'verified',scope:'Numerical Robin root kR for L=pi R'},

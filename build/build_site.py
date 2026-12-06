@@ -744,6 +744,7 @@ def main(argv=None):
                            "src/modules/matched_profiles*.mjs -text whitespace=blank-at-eol,space-before-tab,cr-at-eol\n")
     with (OUT/'.gitattributes').open('a',encoding='utf-8',newline='\n') as attributes:
         attributes.write('src/modules/z_isolation_reference.mjs -text whitespace=blank-at-eol,space-before-tab,cr-at-eol\n')
+        attributes.write('src/modules/w_current_reference.mjs -text whitespace=blank-at-eol,space-before-tab,cr-at-eol\n')
 
     from proof_catalogue import build as build_proof_catalogue
     written.extend(build_proof_catalogue(ROOT, OUT))

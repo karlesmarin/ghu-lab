@@ -1,0 +1,114 @@
+Static response to constant currents in a three-component Wilson block
+Carles Marin, 31 October 2026. Application of existing spectral methods.
+
+QUESTION AND CONTRACT
+Can a nonzero constant volume source excite only the lightest vector mass?
+What is its static transverse response including every mode?
+The interval is [0,1], theta in (0,pi/2), mu>0, transverse momentum zero,
+canonical bulk L2 metric, uniform boundary MASS, and no extra contact terms.
+The lab displays only theta=1/10,1/5,1/4 and mu=1/2,1,2.
+This is an operator/source result, not an experimental current calibration,
+selected vacuum, or certification of a full gauge theory. No new theorem
+of spectral theory or claim of mathematical originality is made.
+
+1. CONTINUOUS OPERATOR
+On H=L2((0,1),C^3) put
+ K=[[0,0,-1],[0,0,0],[1,0,0]],
+ G=(1/4)[[1,-1,0],[-1,1,0],[0,0,0]], D=d/dx+theta K.
+The nonnegative closed form is
+ a[f]=integral ||Df||^2 + mu f(0)*G f(0),
+ with f in H1 and f3(0)=f3(1)=0.
+Closedness follows because adding the L2 norm makes the form norm
+equivalent to H1 (K bounded, trace continuous); the essential constraints
+are closed. Smooth compactly supported functions give density in H.
+The representation theorem for closed forms gives a self-adjoint A.
+One-dimensional regularity and integration by parts identify A=-D^2 and
+ Dom(A)={f in H2: f3(0)=f3(1)=0,
+          (Df)even(0)=mu(Gf)even(0), (Df)even(1)=0}.
+The outward signs at the two ends are opposite. The odd component is
+Dirichlet and has no additional natural boundary constraint.
+The form domain embeds compactly in H, so the resolvent is compact.
+Zero energy would imply Df=0 and f(0)=a(1,1,0). Thus
+ f(x)=exp(-theta Kx)f(0); its third component at 1 is -a sin(theta).
+Our angle range forces a=0. Hence lambda0>0, and A^-1 exists boundedly.
+No positive bound uniform as theta or mu tends to zero is asserted.
+
+2. STATIC GREEN FUNCTION WITNESS
+For a constant source j=(a,b,0), define c=csc^2(theta),d=cot(theta):
+ f1=a/theta^2+b[(c-x)cos(theta x)+xd sin(theta x)],
+ f2=a/theta^2+b[c+4/mu+x-x^2/2],
+ f3=b[xd cos(theta x)-(c-x)sin(theta x)].
+Direct differentiation gives -D^2 f=j. At 0, f3=0,
+ f1'=-b, f2'=b, and mu Gf=(-b,b,0). At 1, f3=0 and
+ f1'=f2'=0. Thus f belongs to Dom(A), and uniqueness gives f=A^-1 j.
+The identities are checked symbolically for arbitrary theta,mu,a,b by
+verify.py. Complex sources follow by complex linearity from real bases.
+Let E(a,b)=(a,b,0) as constant functions. Integrating f1,f2 gives
+ C=E*A^-1 E=[[theta^-2,theta^-2],
+            [theta^-2,csc^2(theta)+4/mu+1/3]].
+The nontrivial overlap uses the primitive
+ (c-x)sin(theta x)/theta-cos(theta x)/theta^2
+   +d[-x cos(theta x)/theta+sin(theta x)/theta^2],
+whose difference between 1 and 0 is theta^-2.
+Since sin(theta)<theta, det C=theta^-2[csc^2(theta)-theta^-2+4/mu+1/3]>0.
+The three unit sources are e1,e2,L=(e1+e2)/sqrt(2). Their responses are
+ C11,C22,(C11+2C12+C22)/2 respectively. No eigenmode is truncated.
+For interval length ell, use theta fixed, r=mu_physical ell and unit
+sources e_i/sqrt(ell): C_physical=ell^2 C(theta,r).
+
+3. WHY THERE IS MORE THAN ONE MASS
+The spectral theorem supplies an orthonormal eigenbasis f_n and
+ <j,(A+s)^-1 j>=sum |<f_n,j>|^2/(lambda_n+s), s>=0.
+Degenerate masses are understood using full spectral projectors.
+Coupling only to one mass requires j to be an eigenvector.
+For constant j=(a,b,0), Dom(A) requires a=b because mu>0.
+But Aj=theta^2(a,0,0), incompatible with lambda(a,a,0) unless a=0.
+Thus no nonzero constant source is supported on one mass. In particular,
+after removing the complete lowest eigenspace P0,
+ <(I-P0)j,(A+s)^-1(I-P0)j> > 0.
+This positivity is for a diagonal source response, not an arbitrary mixed
+matrix element or a convention-dependent EFT coefficient. Its magnitude,
+the light residue, and the heavy fraction are not computed by this module.
+
+For L, the natural boundary condition holds because GL=0, so L is in
+Dom(A). AL=theta^2 e1/sqrt(2). Therefore its spectral weights obey
+ M0=1, M1=theta^2/2, M2=theta^4/2, M2-M1^2=theta^4/4>0.
+Only Dom(A), not Dom(A^2), is needed for M2=||AL||^2. These moments do
+not imply a uniform lower bound on the fraction of heavy spectral weight.
+
+4. TRANSPORT SOURCES ALONG WITH FIELDS
+With R(x)=exp(-theta Kx), f=Rv removes the bulk connection and rotates the
+right boundary domain. The source is j_t=R* j=(a cos(theta x),b,a sin(theta x)).
+Response invariance follows from A=R A_t R* and R*R=I.
+Keeping a constant source in both gauges changes the physical insertion.
+
+5. RATIONAL ENCLOSURES AND DISPLAY
+For 0<t<=1/4 the alternating sine series has positive decreasing term
+magnitudes, ratio t^2/[(2n+2)(2n+3)]<1. Write
+ T_N=sum_(n=0)^N (-1)^n t^(2n+1)/(2n+1)!.
+Then 0<T_11<sin(t)<T_10<t. Consequently
+ 1/T_10^2 < csc^2(t) < 1/T_11^2.
+All certificate endpoints are rational evaluations of this inequality.
+Positive affine combinations give every matrix/source interval above.
+The generator uses powers/factorials; the standalone verifier reconstructs
+the Taylor bracket by recurrence, checks exact endpoints, positivity,
+domain, every source response and outward-rounded six-decimal displays.
+The displayed endpoints are also rational numbers, not float estimates.
+Thus the intervals enclose continuous responses using the exact witness
+and closed-form argument, not convergence of a numerical mesh.
+Negative checks reject altered inputs, witnesses, results and claims.
+Hashes bind files to the replay; they are not the mathematical foundation.
+
+6. EXISTING LITERATURE AND LIMITS
+Ideal source alignment uses orthogonality in the gauge kinetic metric:
+Chivukula, He, Kurachi, Simmons, Tanabashi, Phys.Rev.D72 (2005) 095013,
+https://arxiv.org/abs/hep-ph/0509110v2, sections3.2.4,3.3,5.
+Their boundary kinetic terms and Higgsless model differ from this contract;
+no precision-electroweak cancellation is imported. Closed-form representation,
+compact embedding and the spectral theorem are standard results applied
+with the explicit domains above. The displayed certificate is computational
+with a written continuous proof, not a formal proof-assistant development.
+A physical current must be derived from normalized fermion profiles and
+vertices of the same action. Mixed or nonconstant profiles, extra boundary
+kinetics, source contacts, different geometry and loop effects are outside
+this instrument. The specified background is imposed, not a viable vacuum.

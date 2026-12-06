@@ -113,6 +113,14 @@ src/modules/z_isolation_reference.mjs -text whitespace=blank-at-eol,space-before
 media/video/2026-10-17-certified-profiles/** -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
 media/video/2026-10-17-mathematics-profiles/** -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
 
+# The 8 October manifests hash these text assets with CRLF while the index stores LF;
+# without this a clean checkout with core.autocrlf=false cannot build the site.
+media/video/2026-10-08/*.vtt text eol=crlf
+media/video/2026-10-08/transcript-*.txt text eol=crlf
+media/video/2026-10-08/verification.json text eol=crlf
+media/video/ghu-lab-*.vtt text eol=crlf
+media/video/transcript-*.txt text eol=crlf
+
 # Keep generated CRLF and the original verifier EOF inside the signed bundle.
 src/modules/matched_profiles*.mjs -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
 proof/matched-profiles/verify.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

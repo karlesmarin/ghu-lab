@@ -1,5 +1,16 @@
 # 🧭 GHU Lab — an instrument for gauge–Higgs unification
 
+## Static W-current response · 31 October 2026
+
+**Anomalies → Boundary research → section 7** compares three constant unit
+sources at nine certified angle and wall-mass pairs. Rational enclosures cover
+the static response of the entire tower. Download the continuous proof,
+exact witnesses and independent verifier from the app or the
+[certificate catalogue](proof/index.html).
+Physical fermion matching, a viable vacuum and the numerical light/heavy
+split remain open. The panel has English/Spanish instructions; dated manuals
+and recorded films retain their earlier coverage.
+
 ## Continuous neutral isolation · 28 October 2026
 
 Boundary research section 6b bounds the light neutral vector mass and its

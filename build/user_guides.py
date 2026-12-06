@@ -78,6 +78,8 @@ def view_source(root,name,source):
 
 def relpath(id,lang):return 'guide/'+('es/' if lang=='es' else '')+('' if id=='index' else id+'/')+'index.html'
 def esc(s):return html.escape(str(s),quote=True)
+# The PDF manuals open in the shared reader (data on Hugging Face); the PDFs stay in guide/manual/.
+MANUAL_VIEWER={'en':'https://karlesmarin.github.io/visor/?d=a3e963095d683ff905b8f1c6a1b607c1&pdf=https://karlesmarin.github.io/ghu-explorer/guide/manual/ghu-lab-guide-en.pdf','es':'https://karlesmarin.github.io/visor/es/?d=301945ca6ab143fb5a602bb6c905a548&pdf=https://karlesmarin.github.io/ghu-explorer/guide/manual/ghu-lab-guide-es.pdf'}
 def link(url,label,**attrs):return '<a href="'+esc(url)+'"'+''.join(' '+k.replace('_','-')+'="'+esc(v)+'"' for k,v in attrs.items())+'>'+esc(label)+'</a>'
 def items(rows,ordered=False):
     tag='ol' if ordered else 'ul';return '<'+tag+'>'+''.join('<li>'+esc(x)+'</li>' for x in rows)+'</'+tag+'>'
@@ -101,7 +103,7 @@ def render_all(root,out,write,page,shell,css,build):
             body='<article class="guide-content" id="top"><nav aria-label="'+('Migas de pan' if lang=='es' else 'Breadcrumb')+'">'+link(prefix+'index.html','GHU Lab')+' / '+link(href('index'),labels['index'])+'</nav>'
             body+='<div class="guide-switch" aria-label="'+labels['language']+'">'+''.join(link(prefix+relpath(id,l),'English' if l=='en' else 'Español',lang=l,hreflang=l,**({'aria_current':'page'} if l==lang else {})) for l in LANGUAGES)+'</div>'
             body+='<header class="guide-hero"><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></header>'
-            body+='<div class="guide-actions">'+link(href('getting-started'),labels['start'])+link(href('index'),labels['all'])+link(href('glossary'),labels['glossary'])+link(prefix+f'guide/manual/ghu-lab-guide-{lang}.pdf',labels['manual'])+'</div>'
+            body+='<div class="guide-actions">'+link(href('getting-started'),labels['start'])+link(href('index'),labels['all'])+link(href('glossary'),labels['glossary'])+link(MANUAL_VIEWER[lang],labels['manual'])+'</div>'
             if id=='index':
                 body+='<h2>'+labels['tasks']+'</h2><div class="guide-tasks">'+''.join(link(href(t[2]),t[lang=='es']) for t in TASKS)+'</div>'
                 body+='<label for="guide-search">'+labels['search']+'</label><p><input type="search" id="guide-search" class="guide-search" autocomplete="off"><button class="guide-clear" id="guide-clear">'+labels['clear']+'</button></p><p id="guide-status" role="status" data-count="'+labels['count']+'" data-none="'+labels['none']+'"></p>'

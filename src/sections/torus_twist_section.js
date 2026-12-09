@@ -229,9 +229,9 @@ function ttExplain(c) {
 }
 function ttExplainInto(c, $) {
   const e = ttExplain(c);
-  $("ttWhat").insertAdjacentHTML("beforeend", e.what);
-  $("ttDiscNote").insertAdjacentHTML("beforeend", e.disc);
-  $("ttFixed").insertAdjacentHTML("beforeend", e.fixed || "");
+  $("ttWhat").innerHTML += e.what;
+  $("ttDiscNote").innerHTML += e.disc;
+  $("ttFixed").innerHTML += (e.fixed || "");
 }
 /* Static labels, rewritten on every render so the language switch reaches them. */
 function ttLabels($) {
@@ -242,7 +242,7 @@ function ttLabels($) {
   set("ttGo", L("read matrix", "leer matriz"));
   set("ttRnd", L("random", "aleatoria"));
   const r = $("ttRnd"); if (r) r.title = L("a random twist of each type, conjugated by a random P in SL2(Z)", "una torsión aleatoria de cada tipo, conjugada por una P aleatoria de SL2(Z)");
-  const ab = document.querySelector('[data-tt="arnold"]'); if (ab) ab.textContent = L("Arnold cat map", "gato de Arnold");
+  const pr = $("ttPresets"), ab = pr && pr.querySelector ? pr.querySelector('[data-tt="arnold"]') : null; if (ab) ab.textContent = L("Arnold cat map", "gato de Arnold");
   set("ttH1", L("What it is", "Qué es"));
   set("ttH2", L("The disc", "El disco"));
   set("ttH3", L("Fixed points on the torus", "Puntos fijos del toro"));

@@ -2361,6 +2361,27 @@
       ]
     },
     {
+      "id": "torus-twist",
+      "title": "Read a torus twist",
+      "kind": "section",
+      "host": "torus-twist",
+      "route": "s=torus-twist",
+      "video": "orbifold",
+      "source": "src/sections/torus_twist_section.js",
+      "what": "Read a 2×2 matrix in SL2(Z) as an orbifold twist, as fixed points on the torus, and as a point or invariant chord in the Klein disc.",
+      "steps": ["Start with a Z₂, Z₃, Z₄ or Z₆ preset.", "Try the Arnold or p = 229 matrix and compare the fixed-point count with the explicit list.", "Press random a few times: type and count stay, while τ or the chord moves across the disc.", "Read the 2D and 3D torus views together with the Smith type and Lefschetz count."],
+      "read": "Finite-order matrices can define torus orbifolds at the displayed elliptic modulus. Hyperbolic matrices are cat maps here, not orbifolds, and the page makes no physical claim about them.",
+      "purpose": "Use this as a visual arithmetic reader for an SL2(Z) action on a two-torus. The integer kernel supplies the classification; the canvases expose the same result geometrically.",
+      "controls": [{"name":"Preset or matrix","meaning":"The entered 2×2 integer matrix with determinant one.","try":"Compare Z₄ with the Arnold map."},{"name":"read matrix","meaning":"Recomputes all three panels from the input.","try":"Change one entry and check whether det A remains one."},{"name":"random","meaning":"Picks a base twist of each type and conjugates it by a random P in SL2(Z); the trace is kept.","try":"Press it several times and watch τ, the chord and the torus fixed points move."}],
+      "outputs": [{"name":"What it is","meaning":"Type, order, trace and the valid orbifold modulus or cat-map scope."},{"name":"Fixed points","meaning":"Explicit torus points, Smith type and the Lefschetz count."},{"name":"Klein disc","meaning":"Filled dot: the τ fixed by the matrix; ring: its reduction (i or ρ). For a hyperbolic matrix, the chord joins its two boundary fixed points."}],
+      "example": {"title":"Compare an orbifold and a cat map","steps":["Load Z₄ and read the square torus point.","Load the Arnold map and read the fixed-point count and boundary chord."],"expect":"The finite-order case names an orbifold modulus; the hyperbolic case explicitly refuses that interpretation."},
+      "limits": ["The fixed-point enumeration is capped at 2,000 listed points, although the exact count is shown.", "The disc is the Klein model in the convention of universal hyperbolic geometry; the integer statements come from the kernel.", "Cat maps are not assigned physical meaning by this section."],
+      "troubleshooting": [{"symptom":"The matrix is rejected.","action":"Enter two rows of two safe integers and ensure the determinant is +1."}],
+      "terms": ["smith-normal-form","boundary-condition"],
+      "related": ["orbifold","quantization"],
+      "references": [{"label":"Scope, classical facts and reproduction","url":"https://github.com/karlesmarin/ghu-lab/blob/main/docs/torus-twist.md"},{"label":"Implementation and kernel","url":"https://github.com/karlesmarin/ghu-lab/blob/main/src/sections/torus_twist_section.js"}]
+    },
+    {
       "id": "relations",
       "title": "Name the relations",
       "kind": "section",

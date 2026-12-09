@@ -1375,6 +1375,51 @@ The geometry stays fixed while the representation constraints of the group famil
 \item \href{https://karlesmarin.github.io/ghu-explorer/papers/part-ix-a/index.html}{Part IX-A: hypotheses, local data and classification}
 \item \href{https://github.com/karlesmarin/ghu-lab/blob/main/src/sections/orbifold_section.js}{Implementation and source attribution}
 \end{itemize}
+\section{Read a torus twist}
+Read a 2\ensuremath{\times}2 matrix in SL2(Z) as an orbifold twist, as fixed points on the torus, and as a point or invariant chord in the Klein disc.
+
+\href{https://karlesmarin.github.io/ghu-explorer/guide/torus-twist/index.html}{Open web guide}
+
+Use this as a visual arithmetic reader for an SL2(Z) action on a two-torus. The integer kernel supplies the classification; the canvases expose the same result geometrically.
+\subsection*{First steps}
+\begin{enumerate}
+\item Start with a Z\ensuremath{{}_{2}}, Z\ensuremath{{}_{3}}, Z\ensuremath{{}_{4}} or Z\ensuremath{{}_{6}} preset.
+\item Try the Arnold or p = 229 matrix and compare the fixed-point count with the explicit list.
+\item Read the 2D and 3D torus views together with the Smith type and Lefschetz count.
+\end{enumerate}
+\subsection*{Controls and inputs}
+\textbf{Preset or matrix}. The entered 2\ensuremath{\times}2 integer matrix with determinant one. Compare Z\ensuremath{{}_{4}} with the Arnold map.
+
+\textbf{Read matrix}. Recomputes all three panels from the input. Change one entry and check whether det A remains one.
+
+\subsection*{Reading the results}
+\textbf{What it is}. Type, order, trace and the valid orbifold modulus or cat-map scope.
+
+\textbf{Fixed points}. Explicit torus points, Smith type and the Lefschetz count.
+
+\textbf{Klein disc}. The elliptic \ensuremath{\tau} point or the hyperbolic invariant-form chord.
+
+Finite-order matrices can define torus orbifolds at the displayed elliptic modulus. Hyperbolic matrices are cat maps here, not orbifolds, and the page makes no physical claim about them.
+\subsection*{Worked example: Compare an orbifold and a cat map}
+\begin{enumerate}
+\item Load Z\ensuremath{{}_{4}} and read the square torus point.
+\item Load the Arnold map and read the fixed-point count and boundary chord.
+\end{enumerate}
+The finite-order case names an orbifold modulus; the hyperbolic case explicitly refuses that interpretation.
+\subsection*{Scope and limitations}
+\begin{itemize}
+\item The fixed-point enumeration is capped at 2,000 listed points, although the exact count is shown.
+\item The disc drawing is a visual projection; the integer statements come from the kernel.
+\item Cat maps are not assigned physical meaning by this section.
+\end{itemize}
+\subsection*{If something is unclear}
+\textbf{The matrix is rejected.} Enter two rows of two safe integers and ensure the determinant is +1.
+
+\subsection*{Sources and attribution}
+\begin{itemize}
+\item \href{https://github.com/karlesmarin/ghu-lab/blob/main/docs/torus-twist.md}{Scope, classical facts and reproduction}
+\item \href{https://github.com/karlesmarin/ghu-lab/blob/main/src/sections/torus_twist_section.js}{Implementation and kernel}
+\end{itemize}
 \section{Name the relations}
 Which equivalence relation on boundary conditions the literature already owns, and whether a proposed move set connects a class.
 

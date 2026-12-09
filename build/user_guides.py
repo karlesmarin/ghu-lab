@@ -12,7 +12,7 @@ GROUPS=[('SU(7) · Komori–Maru','SU(7) · Komori–Maru','hierarchy inverse ce
  ('Flat 5D models','Modelos planos en 5D','fived sun5d papers su6mn spectrum5d anomaly5d brane sweep5d dossier predict simulator-builder'),
  ('Neutrino ring','Anillo de neutrinos','simulator-neutrino flavour identifiability neutrino-decays'),
  ('Higgs and thermal diagnostics','Diagnósticos del Higgs y térmicos','simulator-higgsrate thermal thermalhistory'),
- ('Boundary conditions','Condiciones de contorno','bcclass orbifold relations cbclass boundaryresearch'),
+ ('Boundary conditions','Condiciones de contorno','bcclass orbifold torus-twist relations cbclass boundaryresearch'),
  ('Boundary terms, gravity and literature','Términos de frontera, gravedad y bibliografía','blkt rsrunning gravitygauge litcensus quantization')]
 TASKS=[('Build and inspect a model','Construir e inspeccionar un modelo','sun5d'),('Study the SU(7) hierarchy','Estudiar la jerarquía SU(7)','hierarchy'),('Compare with experimental references','Comparar con referencias experimentales','higgstools'),('Explore neutrino masses and decays','Explorar masas y desintegraciones de neutrinos','simulator-neutrino'),('Follow a thermal transition','Seguir una transición térmica','thermal'),('Classify boundary conditions','Clasificar condiciones de contorno','bcclass')]
 
@@ -59,7 +59,7 @@ def howto_source(root):
     data={l:load(root,l) for l in LANGUAGES}
     rows=[]
     for g in data['en']['guides']:
-        if g['kind']=='section':rows.append('  '+g['id']+': {\n'+''.join('    '+k+': '+js(g[k])+',\n' for k in ['what','steps','read'])+'  },')
+        if g['kind']=='section':rows.append('  '+js(g['id'])+': {\n'+''.join('    '+k+': '+js(g[k])+',\n' for k in ['what','steps','read'])+'  },')
     es={g['id']:{k:g[k] for k in ['what','steps','read']} for g in data['es']['guides'] if g['kind']=='section'}
     targets={g['id']:('rx_'+g['id'] if g['kind']=='experiment' else 'ndCard' if g['id']=='neutrino-decays' else 'prModel' if g['kind']=='mode' else 'section') for g in data['en']['guides']}
     cards={lang:{g['id']:{k:g[k] for k in ['title','what','read']} for g in data[lang]['guides']} for lang in LANGUAGES}

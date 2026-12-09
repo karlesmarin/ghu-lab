@@ -1205,6 +1205,51 @@ Cambian los datos de la clasificación sin cambiar la geometría introducida.
 \item \href{https://karlesmarin.github.io/ghu-explorer/papers/part-ix-a/index.html}{Part IX-A: hypotheses, local data and classification}
 \item \href{https://github.com/karlesmarin/ghu-lab/blob/main/src/sections/orbifold_section.js}{Implementación y atribución de fuentes}
 \end{itemize}
+\section{Leer una torsión del toro}
+Lee una matriz 2\ensuremath{\times}2 de SL2(Z) como torsión de orbifold, como puntos fijos del toro y como punto o cuerda invariante en el disco de Klein.
+
+\href{https://karlesmarin.github.io/ghu-explorer/guide/es/torus-twist/index.html}{Abrir guía web}
+
+Usa esta sección como lector geométrico de una acción de SL2(Z) sobre un toro. El kernel entero aporta la clasificación y los lienzos exponen el mismo resultado.
+\subsection*{Primeros pasos}
+\begin{enumerate}
+\item Empieza con un preset Z\ensuremath{{}_{2}}, Z\ensuremath{{}_{3}}, Z\ensuremath{{}_{4}} o Z\ensuremath{{}_{6}}.
+\item Prueba la matriz de Arnold o la de p = 229 y compara el recuento con la lista explícita.
+\item Lee juntas las vistas 2D y 3D, el tipo de Smith y el recuento de Lefschetz.
+\end{enumerate}
+\subsection*{Controles y parámetros}
+\textbf{Preset o matriz}. La matriz 2\ensuremath{\times}2 entera introducida, con determinante uno. Compara Z\ensuremath{{}_{4}} con la matriz de Arnold.
+
+\textbf{Leer matriz}. Recalcula los tres paneles a partir de la entrada. Cambia una entrada y comprueba si el determinante sigue siendo uno.
+
+\subsection*{Cómo leer los resultados}
+\textbf{Qué es}. Tipo, orden, traza y módulo de orbifold válido o alcance de cat map.
+
+\textbf{Puntos fijos}. Puntos explícitos del toro, tipo de Smith y recuento de Lefschetz.
+
+\textbf{Disco de Klein}. El punto \ensuremath{\tau} elíptico o la cuerda de la forma invariante hiperbólica.
+
+Las matrices de orden finito pueden definir orbifolds del toro en el módulo elíptico mostrado. Las matrices hiperbólicas son cat maps aquí, no orbifolds, y la página no hace una afirmación física sobre ellas.
+\subsection*{Ejemplo guiado: Comparar un orbifold y un cat map}
+\begin{enumerate}
+\item Carga Z\ensuremath{{}_{4}} y lee el punto del toro cuadrado.
+\item Carga la matriz de Arnold y lee el recuento y la cuerda del borde.
+\end{enumerate}
+El caso de orden finito nombra un módulo de orbifold; el hiperbólico rechaza explícitamente esa interpretación.
+\subsection*{Alcance y limitaciones}
+\begin{itemize}
+\item La enumeración muestra como máximo 2.000 puntos, aunque enseña el recuento exacto.
+\item El dibujo del disco es una proyección visual; las afirmaciones enteras vienen del kernel.
+\item Esta sección no asigna significado físico a los cat maps.
+\end{itemize}
+\subsection*{Si algo no queda claro}
+\textbf{La matriz se rechaza.} Introduce dos filas de dos enteros seguros y comprueba que el determinante sea +1.
+
+\subsection*{Fuentes y atribución}
+\begin{itemize}
+\item \href{https://github.com/karlesmarin/ghu-lab/blob/main/docs/torus-twist.md}{Alcance, hechos clásicos y reproducción}
+\item \href{https://github.com/karlesmarin/ghu-lab/blob/main/src/sections/torus_twist_section.js}{Implementación y kernel}
+\end{itemize}
 \section{Relaciones, atribución y conectividad}
 Identifica la atribución bibliográfica de relaciones entre fronteras y comprueba si movimientos propuestos conectan una clase finita.
 

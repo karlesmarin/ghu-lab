@@ -45,7 +45,7 @@ KERNEL = ["meta.mjs", "status.mjs", "experiment.mjs", "observables.mjs", "sensit
           "charges.mjs", "multiplets.mjs", "wilson.mjs", "surface.mjs", "resolve.mjs", "card.mjs",
           "cite.mjs", "latex.mjs", "blkt.mjs", "alphabet.mjs", "fibres.mjs", "moves.mjs", "rotations.mjs",
           # rank.mjs before unbroken.mjs: the second calls the first, and one scope means order is the import.
-          "rank.mjs", "unbroken.mjs", "tripod.mjs"]
+          "rank.mjs", "unbroken.mjs", "tripod.mjs", "torus_twist.mjs"]
 VIEW = ["interface_language.js", "quantization_figures.js", "fibre_panels.js", "tower3d.js", "demo.js", "howto.js", "help.js", "neutrino_panel.js", "neutrino_decay_panel.js", "diagnostics_panels.js", "research_panels.js", "matched_profiles.js", "neutral_complex.js", "z_isolation.js", "w_current.js", "boundary_language.js", "boundary_plots.js", "hypothesis_plots.js", "card_demo.js", "card_demos_cards.js", "card_demos_sections.js", "demo_scripts.mjs", "neutrino_research_panel.js", "moment_panels.js", "crossvalidation_panels.js"]
 MODULES = ["selection.mjs", "calculator.mjs", "hierarchy.mjs", "anomalies.mjs", "escape.mjs",
            "samepot.mjs", "screen.mjs", "collider.mjs", "atlas.mjs", "eta.mjs", "fived.mjs",
@@ -64,7 +64,7 @@ SECTIONS = ["torus_panels.js", "hierarchy_section.js", "inverse_section.js", "ce
             "spectrum5d_section.js", "anomaly5d_section.js", "sweep5d_section.js",
             "dossier_section.js", "predict_section.js", "brane_section.js",
             "papers_section.js",
-            "bcclass_section.js", "orbifold_section.js", "relations_section.js",
+            "bcclass_section.js", "orbifold_section.js", "torus_twist_section.js", "relations_section.js",
             "cbclass_section.js", "blkt_section.js",
             "census_lit_section.js",
             "multiplets_section.js",

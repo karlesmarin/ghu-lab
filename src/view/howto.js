@@ -37,7 +37,7 @@ function mountGuideHelp(){
   document.addEventListener('click',e=>{
     const button=e.target.closest('[data-guide-set-language]');if(!button)return;
     GUIDE_LANGUAGE=button.dataset.guideSetLanguage==='es'?'es':'en';
-    if(document.getElementById('gqRoot'))QUANTIZATION_SECTION.render();
+    if(document.getElementById('gqRoot'))QUANTIZATION_SECTION.render();if(document.getElementById('ttWhat')&&typeof TORUS_TWIST_SECTION!=='undefined')TORUS_TWIST_SECTION.render();
     try{localStorage.setItem('ghu-help-language',GUIDE_LANGUAGE);}catch{}
     document.querySelectorAll('[data-guide-language]').forEach(n=>{n.hidden=n.dataset.guideLanguage!==GUIDE_LANGUAGE;});
     document.querySelectorAll('[data-guide-set-language]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.guideSetLanguage===GUIDE_LANGUAGE)));

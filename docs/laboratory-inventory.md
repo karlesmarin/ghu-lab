@@ -12,7 +12,7 @@ the capabilities inside those entries and the tools that run outside the browser
 · [Getting started](https://karlesmarin.github.io/ghu-explorer/guide/getting-started/index.html)
 · [Spanish manual (PDF)](https://karlesmarin.github.io/ghu-explorer/guide/manual/ghu-lab-guide-es.pdf).
 
-The searchable guide index organizes tasks and model families. **46 guides** cover the 30 menu
+The searchable guide index organizes tasks and model families. **47 guides** cover the 31 menu
 sections, three Simulator modes, eleven embedded experiments, neutrino decays and getting started;
 these overlap and are not a count of independent panels. Each guide explains controls, outputs,
 an example, assumptions, troubleshooting and source attribution. The 67-term glossary and inline
@@ -28,7 +28,7 @@ including both guide languages; archived artifacts remain accessible through Edi
 
 | Inventory | Count | Source of the count |
 |---|---:|---|
-| 🗂️ Menu sections | 30 | Active section registrations in `src/sections/registry.js` |
+| 🗂️ Menu sections | 31 | Active section registrations in `src/sections/registry.js` |
 | 🔮 Simulator model modes | 3 | The builder, top-KK Higgs production and neutrino-ring options in `predict_section.js` |
 | 🧪 Embedded experiment cards | 11 | The `rxAttach` registrations in `research_extensions.js` |
 | 🔬 Archived batch studies | 4 | Higgs, thermal and vacuum studies under `research/2026-10-07/`; neutrino paths under `research/2026-10-07-neutrinos/` |

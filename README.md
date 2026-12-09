@@ -13,6 +13,18 @@ finite quotient and continuous isolation, with captions and transcripts.
 See [audiovisual source and replay](tools/neutral_video/README.md).
 The dated release descriptions below retain their scope.
 
+## Torus twist visual section · 9 December 2026
+
+The new **Torus twist** section reads an integer matrix in `SL₂(ℤ)` as a possible
+torus orbifold, as fixed points/branes on the torus in 2D and 3D, and as an elliptic
+point or hyperbolic invariant chord in the Klein disc. It includes `Z₂`, `Z₃`, `Z₄`,
+`Z₆`, Arnold and `p = 229` presets. Finite-order cases are distinguished explicitly
+from hyperbolic cat maps; no physical claim is made about cat maps. See
+[the Torus twist guide](docs/torus-twist.md).
+
+This local addition brings the current inventory to 31 menu sections and 47 guides
+per language. It has not been pushed or published.
+
 ## Finite neutral quotient and synchronized guides · 26 October 2026
 
 **Anomalies → Boundary research → section 6** now exposes the exact finite complex
@@ -46,7 +58,7 @@ The main film has 47 chapters and 178 scenes per language. Chapter 44 demonstrat
 
 ## Hypothesis comparison and teaching media · 14 October 2026
 
-Current inventory: 30 menu sections, 11 embedded cards, 3 Simulator modes and 46 bilingual guides. **Same potential? → Hypotheses** compares nine recalibrated cases and separately explains the measured CMS top-pair spectrum. Four linked plots, contextual readings, a shared video/Demo storyboard, JSON selection import, JSON/SVG/CSV exports and scoped certificates support a reproducible walkthrough.
+Current inventory: 31 menu sections, 11 embedded cards, 3 Simulator modes and 47 bilingual guides. **Same potential? → Hypotheses** compares nine recalibrated cases and separately explains the measured CMS top-pair spectrum. Four linked plots, contextual readings, a shared video/Demo storyboard, JSON selection import, JSON/SVG/CSV exports and scoped certificates support a reproducible walkthrough.
 
 The new main video has 47 chapters and 175 scenes per language, recaptured from the current app. Chapter 47 teaches the complete workflow. The mathematical companion has 43 chapters, including derivatives, recalibration, measured bins and correlations. The complete catalogue contains 59 Lean declarations in five files; ten are new rational hypothesis identities. An observed GHU fit and a rigorous full-potential error bound remain pending. See [production notes](docs/video-guide-production.md) and the current media manifests for validation details.
 
@@ -126,7 +138,7 @@ Neither recording covers the finite neutral quotient added on 26 October; use th
 · [Getting started](https://karlesmarin.github.io/ghu-explorer/guide/getting-started/index.html)
 · [Spanish manual (PDF)](https://karlesmarin.github.io/ghu-explorer/guide/manual/ghu-lab-guide-es.pdf).
 
-The searchable guide index organizes tasks and model families. **46 guides per language** cover the 30 menu
+The searchable guide index organizes tasks and model families. **47 guides per language** cover the 31 menu
 sections, three Simulator modes, eleven embedded experiments, neutrino decays and getting started;
 these overlap and are not a count of independent panels. Each guide explains controls, outputs,
 an example, assumptions, troubleshooting and source attribution. The 67-term glossary and inline
@@ -233,7 +245,7 @@ models. Representative controls are demonstrated, rather than every possible inp
 
 | Layer | Current inventory | Where to find it |
 |---|---|---|
-| 🗂️ Navigation | **30 menu sections**, covering model construction, spectra, anomalies, vacua, orbifolds, collider comparisons and research diagnostics | The complete section catalog below, in the actual menu order |
+| 🗂️ Navigation | **31 menu sections**, covering model construction, spectra, anomalies, vacua, orbifolds, torus geometry, collider comparisons and research diagnostics | The complete section catalog below, in the actual menu order |
 | 🔮 Simulator models | **3 modes:** the 5D SU(N) builder, Higgs production from a top KK tower, and the 4D neutrino ring | [Simulator](https://karlesmarin.github.io/ghu-explorer/app/index.html#s=predict) → model selector |
 | 🧪 Embedded experiments | **9 dedicated experiment cards:** Maru–Nago SU(6), warped SU(6) running, three active flavours, fixed-light-input neutrino paths, thermal potential, integrated transition history, RS anomaly flow, HiggsTools and the first KK gluon against ATLAS/CMS limits | Inside Paper models, Brane kinetic terms, Simulator, Anomalies & proton and Collider |
 | 📊 Integrated analyses | SU(7) robustness; CMS HNL comparisons; neutrino decays, lifetime, flight and coherence with optional computed Majoron channels; conditional rung certificates and full-potential witnesses | Hierarchy, Simulator → Neutrino ring, and Screen a table |

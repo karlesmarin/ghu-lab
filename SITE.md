@@ -10,6 +10,18 @@ include this instrument. A six-chapter English/Spanish supplement is served at
 instrument, guides, proof catalogue and main players. Archived films retain
 their scope. See changes/2026-10-28-neutral-isolation.md and docs/boundary-research.md.
 
+## Torus twist visual section · 9 December 2026
+
+The local app now includes **Torus twist**: one `SL₂(ℤ)` matrix is shown as an
+orbifold or mathematical cat map, as fixed points/branes on 2D and 3D torus views,
+and as a point or invariant chord in the Klein disc. The [scope and reproduction
+guide](docs/torus-twist.md) states the classical inputs, the laboratory additions,
+the no-physics boundary and the local capture. This is local work only; no push or
+publication is authorized by this entry.
+
+Current inventory: 31 menu sections and 47 bilingual guides; historical counts below
+remain historical.
+
 ## Current source and site · 26 October 2026
 
 Boundary research section 6 adds the certified finite neutral quotient, with exact

@@ -73,6 +73,7 @@ const SECTIONS = [
    * of.  They sit together on purpose: one shows the orbits, the other shows why there are that
    * many of them. */
   { ...ORBIFOLD_SECTION, group: "su3_hy", family: "Orbifold boundary conditions" },
+  { ...TORUS_TWIST_SECTION, group: "su3_hy", family: "Torus geometry · research" },
   /* And the other half of Part IX: IX-A says which letters exist, IX-B which relations
    * hold among them.  It is mostly an attribution service -- the configuration usually
    * already has a name and a published table -- plus the walk that shows whether a

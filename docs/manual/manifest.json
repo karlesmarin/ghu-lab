@@ -2,17 +2,17 @@
   "generator": "build/guide_manual.py",
   "languages": {
     "en": {
-      "pdfSHA256": "f9e2479adcdd4e7da8bf28a5c148ade17c0bbaa4e25891b673ccae48e4a83457",
-      "texSHA256": "1e1300fba19edeebe339eaba5fb85dd0daa2e312504ccf3938b474ad986ae92b",
-      "guides": 46,
+      "pdfSHA256": "44c261d4b4423e1098cb0feb77af34beaece5c8dd4f3e7401c427d5ebaeb19a4",
+      "texSHA256": "1b2a69a91795adc7434af80deb5505d070a1a9a4e53558e28318b228699fac07",
+      "guides": 47,
       "glossaryTerms": 67,
       "missingGlyphs": 0,
       "overfullBoxes": 0
     },
     "es": {
-      "pdfSHA256": "763d88d9efd95c8be13af350f354944166b3c787dfae132b3e079360fb354081",
-      "texSHA256": "2cc48d8c2b2c66223702290cccff8aa131ba60478aa3c100b912edb650da956c",
-      "guides": 46,
+      "pdfSHA256": "2056d3ca747f433e490a86c5017231727aeac5b27e7df2e383efff380eaefbd5",
+      "texSHA256": "273ee0961e1f21f63776862d7e82d81d7f23273b11fcd9aa1f5d2e13364a8f01",
+      "guides": 47,
       "glossaryTerms": 67,
       "missingGlyphs": 0,
       "overfullBoxes": 0
@@ -20,8 +20,8 @@
   },
   "babelSpanishOptions": "spanish,es-noshorthands,es-nodecimaldot,es-tabla",
   "inputs": {
-    "docs/user-guides.json": "f67648f5bbfe7ed38e592e3887ae80da5b63101615679ec71844a42f866d12a2",
-    "docs/user-guides.es.json": "9135acbdfc9f1a107a42915d4e44b6cad5dd8b1499a60039811c962e56caa82e",
-    "build/guide_manual.py": "9b0002c1d4213f82ed9368b24bf6a5501f7747e514778e5901a39ee69e8c4f0c"
+    "docs/user-guides.json": "cf1eb722ca285b9411a35cc06562772cc55533ee34a7ec84498b63e942a84f28",
+    "docs/user-guides.es.json": "236ff5f071508143463076546b038c08bd258c64d4f49c41065301829e050d51",
+    "build/guide_manual.py": "9474da9a3dddc1c78da0625fd9177ce09f1647566704a64678fc9bae4edf0b9b"
   }
 }

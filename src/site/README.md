@@ -32,10 +32,18 @@ independent of the numerical Wilson slider. Matrices, rank witnesses, a written
 proof and a replayable SymPy certificate accompany the result. It does not establish
 the continuous-domain reduction, a Wilson–Higgs mode or a physical mass.
 
-The corrected bilingual Demo visits all six instruments. The 46 guides in each
+The corrected bilingual Demo visits all six instruments. The 47 guides in each
 language, 67-term glossary, English/Spanish PDF manuals and certificate catalogue
-reflect the current app. Navigation remains 30 sections, 11 cards and 3 Simulator
+reflect the current app. Navigation now has 31 sections, 11 cards and 3 Simulator
 modes; these are overlapping categories, not a total of independent engines.
+
+## Torus twist visual section · 9 December 2026
+
+The local app now includes **Torus twist**: one `SL₂(ℤ)` matrix is read as a
+finite-order torus orbifold or a hyperbolic cat map, as fixed points/branes in 2D
+and 3D, and as a point or invariant chord in the Klein disc. See the [scope and
+reproduction guide](../docs/torus-twist.md). The cat-map language is mathematical
+only; no physical interpretation is claimed. This work is local and unpublished.
 
 Both recorded films remain the **17 October editions**: the general tutorial has
 47 chapters / 178 scenes per language, and the mathematical companion has 46 chapters.
@@ -125,7 +133,7 @@ site/manual checks and video verification are reported separately in the source 
 · [Getting started](https://karlesmarin.github.io/ghu-explorer/guide/getting-started/index.html)
 · [Spanish manual (PDF)](https://karlesmarin.github.io/ghu-explorer/guide/manual/ghu-lab-guide-es.pdf).
 
-The searchable guide index organizes tasks and model families. **46 guides per language** cover the 30 menu
+The searchable guide index organizes tasks and model families. **47 guides per language** cover the 31 menu
 sections, three Simulator modes, eleven embedded experiments, neutrino decays and getting started;
 these overlap and are not a count of independent panels. Each guide explains controls, outputs,
 an example, assumptions, troubleshooting and source attribution. The 67-term glossary and inline

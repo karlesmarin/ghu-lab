@@ -1,5 +1,20 @@
 # HANDOFF — GHU Lab
 
+## 2026-12-09 — Torus twist visual section (local)
+
+`src/sections/torus_twist_section.js` is live in the rail under **Torus geometry ·
+research**. It reads `SL₂(ℤ)` matrices as finite-order torus orbifolds or hyperbolic
+cat maps, renders fixed points/branes in 2D and 3D, and places the matrix in the Klein
+disc. The scope and reproduction note is [`docs/torus-twist.md`](docs/torus-twist.md);
+the bilingual guide and inline section help are generated from the two user-guide JSON
+catalogues. Arnold and `p = 229` are included as presets. Cat maps carry no physical
+interpretation here.
+
+Local verification for this addition: focused contract 8/8; full build 10,885 checks
+across 87 harnesses; `drive.mjs` 212/212; targeted capture clean. The global browser
+tier was not completed in this session. Commit `e79cbe9` is local only; do not push or
+publish without Carles's review. Existing unrelated worktree changes are preserved.
+
 ## 2026-10-17 — certified matched profiles (release)
 
 Boundary research gains one instrument with two independently certified queries.

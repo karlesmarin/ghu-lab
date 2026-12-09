@@ -2047,6 +2047,27 @@
       ]
     },
     {
+      "id": "torus-twist",
+      "title": "Leer una torsión del toro",
+      "kind": "section",
+      "host": "torus-twist",
+      "route": "s=torus-twist",
+      "video": "orbifold",
+      "source": "src/sections/torus_twist_section.js",
+      "what": "Lee una matriz 2×2 de SL2(Z) como torsión de orbifold, como puntos fijos del toro y como punto o cuerda invariante en el disco de Klein.",
+      "steps": ["Empieza con uno de los botones de referencia Z₂, Z₃, Z₄ o Z₆.", "Prueba la matriz de Arnold o la de p = 229 y compara el recuento con la lista explícita.", "Pulsa «random» varias veces: el tipo y el recuento se conservan, y τ o la cuerda se mueven por el disco.", "Lee juntas las vistas 2D y 3D, el tipo de Smith y el recuento de Lefschetz."],
+      "read": "Las matrices de orden finito pueden definir orbifolds del toro en el módulo elíptico mostrado. Las matrices hiperbólicas son aquí aplicaciones del gato (en inglés, cat maps), no orbifolds, y la página no hace una afirmación física sobre ellas.",
+      "purpose": "Usa esta sección como lector geométrico de una acción de SL2(Z) sobre un toro. El núcleo de cálculo con enteros aporta la clasificación y los lienzos muestran el mismo resultado.",
+      "controls": [{"name":"Z₂ … p = 229 / matriz","meaning":"Botones de referencia y la matriz 2×2 entera introducida, con determinante uno.","try":"Compara Z₄ con la matriz de Arnold."},{"name":"read matrix","meaning":"Recalcula los tres paneles a partir de la entrada.","try":"Cambia una entrada y comprueba si el determinante sigue siendo uno."},{"name":"random","meaning":"Elige una torsión base de cada tipo y la conjuga por una matriz aleatoria P de SL2(Z); la traza se conserva.","try":"Pulsa varias veces y mira cómo se mueven τ, la cuerda y los puntos fijos del toro."}],
+      "outputs": [{"name":"Qué es","meaning":"Tipo, orden, traza y módulo de orbifold válido, o aviso de que es una aplicación del gato."},{"name":"Puntos fijos","meaning":"Puntos explícitos del toro, tipo de Smith y recuento de Lefschetz."},{"name":"Disco de Klein","meaning":"Punto relleno: el τ fijado por la matriz; anillo: su reducción (i o ρ). En el caso hiperbólico, la cuerda une los dos puntos fijos del borde."}],
+      "example": {"title":"Comparar un orbifold y una aplicación del gato","steps":["Carga Z₄ y lee el punto del toro cuadrado.","Carga la matriz de Arnold y lee el recuento y la cuerda del borde."],"expect":"El caso de orden finito nombra un módulo de orbifold; el hiperbólico rechaza explícitamente esa interpretación."},
+      "limits": ["La enumeración muestra como máximo 2.000 puntos, aunque enseña el recuento exacto.", "El disco usa el modelo de Klein con el convenio de la geometría hiperbólica universal; las afirmaciones enteras vienen del núcleo de cálculo.", "Esta sección no asigna significado físico a las aplicaciones del gato."],
+      "troubleshooting": [{"symptom":"La matriz se rechaza.","action":"Introduce dos filas de dos enteros seguros y comprueba que el determinante sea +1."}],
+      "terms": ["smith-normal-form","boundary-condition"],
+      "related": ["orbifold","quantization"],
+      "references": [{"label":"Alcance, hechos clásicos y reproducción","url":"https://github.com/karlesmarin/ghu-lab/blob/main/docs/torus-twist.md"},{"label":"Implementación y kernel","url":"https://github.com/karlesmarin/ghu-lab/blob/main/src/sections/torus_twist_section.js"}]
+    },
+    {
       "id": "relations",
       "title": "Relaciones, atribución y conectividad",
       "kind": "section",

@@ -242,6 +242,16 @@
     },
     {
       "number": 25,
+      "id": "torus-twist",
+      "label": "Torus twist",
+      "source": "src/sections/torus_twist_section.js",
+      "guides": {
+        "en": "guide/torus-twist/index.html",
+        "es": "guide/es/torus-twist/index.html"
+      }
+    },
+    {
+      "number": 26,
       "id": "relations",
       "label": "Name the relations",
       "source": "src/sections/relations_section.js",
@@ -251,7 +261,7 @@
       }
     },
     {
-      "number": 26,
+      "number": 27,
       "id": "cbclass",
       "label": "Conjugate boundary conditions",
       "source": "src/sections/cbclass_section.js",
@@ -261,7 +271,7 @@
       }
     },
     {
-      "number": 27,
+      "number": 28,
       "id": "blkt",
       "label": "Brane kinetic terms",
       "source": "src/sections/blkt_section.js",
@@ -271,7 +281,7 @@
       }
     },
     {
-      "number": 28,
+      "number": 29,
       "id": "gravitygauge",
       "label": "Gravity–gauge · 3D",
       "source": "src/sections/gravitygauge_section.js",
@@ -281,7 +291,7 @@
       }
     },
     {
-      "number": 29,
+      "number": 30,
       "id": "quantization",
       "label": "Quantization & certificates",
       "source": "src/sections/quantization_section.js",
@@ -291,7 +301,7 @@
       }
     },
     {
-      "number": 30,
+      "number": 31,
       "id": "litcensus",
       "label": "The literature",
       "source": "src/sections/census_lit_section.js",
@@ -442,7 +452,7 @@
   ],
   "countingRule": "Menu sections, embedded cards, model modes and batch studies are overlapping levels of organization, not quantities to add into a panel total.",
   "userGuides": {
-    "guidesPerLanguage": 46,
+    "guidesPerLanguage": 47,
     "glossaryTerms": 67,
     "languages": [
       "en",

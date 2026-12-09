@@ -24,8 +24,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 
-ENTRY_RE = re.compile(r'^  ([a-z][a-zA-Z0-9]*): \{$', re.M)
-BLOCK_RE = re.compile(r'^  ([a-z][a-zA-Z0-9]*): \{\n(.*?)\n  \},$', re.M | re.S)
+ENTRY_RE = re.compile(r'^  ["\']?([a-z][a-zA-Z0-9-]*)["\']?: \{$', re.M)
+BLOCK_RE = re.compile(r'^  ["\']?([a-z][a-zA-Z0-9-]*)["\']?: \{\n(.*?)\n  \},$', re.M | re.S)
 ID_RE = re.compile(r'^\s*id: "([^"]+)"', re.M)
 
 

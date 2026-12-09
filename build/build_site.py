@@ -82,6 +82,7 @@ SECTION_NAMES = {
     "inverse": "design a scale",
     "census": "count a rung",
     "orbifold": "classify an orbifold",
+    "torus-twist": "read a torus twist",
     "relations": "name the relations",
 }
 

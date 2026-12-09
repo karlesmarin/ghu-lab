@@ -6,7 +6,7 @@ Spanish uses the Babel options used by the series; Babel typesets, it does not t
 import argparse,hashlib,html,json,os,pathlib,re,shutil,subprocess,tempfile
 from user_guides import load,validate,LABELS,BASE,relpath
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-GREEK=dict(zip('ΓΔΛΣαβγδηθκλμπστφχ',['Gamma','Delta','Lambda','Sigma','alpha','beta','gamma','delta','eta','theta','kappa','lambda','mu','pi','sigma','tau','phi','chi']))
+GREEK=dict(zip('ΓΔΛΣαβγδηθκλμπρστφχ',['Gamma','Delta','Lambda','Sigma','alpha','beta','gamma','delta','eta','theta','kappa','lambda','mu','pi','rho','sigma','tau','phi','chi']))
 MATH={'≠':r'\neq','±':r'\pm','≈':r'\approx','≥':r'\geq','×':r'\times','½':r'\frac{1}{2}','ℏ':r'\hbar','ℓ':r'\ell','→':r'\rightarrow','∏':r'\prod','−':'-','√':r'\surd','≤':r'\leq','⋊':r'\rtimes','⌊':r'\lfloor','⌋':r'\rfloor','′':r'\prime'}
 SUP=dict(zip('⁰¹²³⁴⁶⁻ʳᶜᵈ','012346-rcd'));SUB=dict(zip('₀₁₂₃₄₅₆₇₈₉₊₋ᵢₐ','0123456789+-ia'))
 

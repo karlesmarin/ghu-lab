@@ -1385,19 +1385,22 @@ Use this as a visual arithmetic reader for an SL2(Z) action on a two-torus. The 
 \begin{enumerate}
 \item Start with a Z\ensuremath{{}_{2}}, Z\ensuremath{{}_{3}}, Z\ensuremath{{}_{4}} or Z\ensuremath{{}_{6}} preset.
 \item Try the Arnold or p = 229 matrix and compare the fixed-point count with the explicit list.
+\item Press random a few times: type and count stay, while \ensuremath{\tau} or the chord moves across the disc.
 \item Read the 2D and 3D torus views together with the Smith type and Lefschetz count.
 \end{enumerate}
 \subsection*{Controls and inputs}
 \textbf{Preset or matrix}. The entered 2\ensuremath{\times}2 integer matrix with determinant one. Compare Z\ensuremath{{}_{4}} with the Arnold map.
 
-\textbf{Read matrix}. Recomputes all three panels from the input. Change one entry and check whether det A remains one.
+\textbf{read matrix}. Recomputes all three panels from the input. Change one entry and check whether det A remains one.
+
+\textbf{random}. Picks a base twist of each type and conjugates it by a random P in SL2(Z); the trace is kept. Press it several times and watch \ensuremath{\tau}, the chord and the torus fixed points move.
 
 \subsection*{Reading the results}
 \textbf{What it is}. Type, order, trace and the valid orbifold modulus or cat-map scope.
 
 \textbf{Fixed points}. Explicit torus points, Smith type and the Lefschetz count.
 
-\textbf{Klein disc}. The elliptic \ensuremath{\tau} point or the hyperbolic invariant-form chord.
+\textbf{Klein disc}. Filled dot: the \ensuremath{\tau} fixed by the matrix; ring: its reduction (i or \ensuremath{\rho}). For a hyperbolic matrix, the chord joins its two boundary fixed points.
 
 Finite-order matrices can define torus orbifolds at the displayed elliptic modulus. Hyperbolic matrices are cat maps here, not orbifolds, and the page makes no physical claim about them.
 \subsection*{Worked example: Compare an orbifold and a cat map}
@@ -1409,7 +1412,7 @@ The finite-order case names an orbifold modulus; the hyperbolic case explicitly 
 \subsection*{Scope and limitations}
 \begin{itemize}
 \item The fixed-point enumeration is capped at 2,000 listed points, although the exact count is shown.
-\item The disc drawing is a visual projection; the integer statements come from the kernel.
+\item The disc is the Klein model in the convention of universal hyperbolic geometry; the integer statements come from the kernel.
 \item Cat maps are not assigned physical meaning by this section.
 \end{itemize}
 \subsection*{If something is unclear}

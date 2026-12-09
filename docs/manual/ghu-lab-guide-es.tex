@@ -1210,27 +1210,30 @@ Lee una matriz 2\ensuremath{\times}2 de SL2(Z) como torsión de orbifold, como p
 
 \href{https://karlesmarin.github.io/ghu-explorer/guide/es/torus-twist/index.html}{Abrir guía web}
 
-Usa esta sección como lector geométrico de una acción de SL2(Z) sobre un toro. El kernel entero aporta la clasificación y los lienzos exponen el mismo resultado.
+Usa esta sección como lector geométrico de una acción de SL2(Z) sobre un toro. El núcleo de cálculo con enteros aporta la clasificación y los lienzos muestran el mismo resultado.
 \subsection*{Primeros pasos}
 \begin{enumerate}
-\item Empieza con un preset Z\ensuremath{{}_{2}}, Z\ensuremath{{}_{3}}, Z\ensuremath{{}_{4}} o Z\ensuremath{{}_{6}}.
+\item Empieza con uno de los botones de referencia Z\ensuremath{{}_{2}}, Z\ensuremath{{}_{3}}, Z\ensuremath{{}_{4}} o Z\ensuremath{{}_{6}}.
 \item Prueba la matriz de Arnold o la de p = 229 y compara el recuento con la lista explícita.
+\item Pulsa «random» varias veces: el tipo y el recuento se conservan, y \ensuremath{\tau} o la cuerda se mueven por el disco.
 \item Lee juntas las vistas 2D y 3D, el tipo de Smith y el recuento de Lefschetz.
 \end{enumerate}
 \subsection*{Controles y parámetros}
-\textbf{Preset o matriz}. La matriz 2\ensuremath{\times}2 entera introducida, con determinante uno. Compara Z\ensuremath{{}_{4}} con la matriz de Arnold.
+\textbf{Z\ensuremath{{}_{2}} … p = 229 / matriz}. Botones de referencia y la matriz 2\ensuremath{\times}2 entera introducida, con determinante uno. Compara Z\ensuremath{{}_{4}} con la matriz de Arnold.
 
-\textbf{Leer matriz}. Recalcula los tres paneles a partir de la entrada. Cambia una entrada y comprueba si el determinante sigue siendo uno.
+\textbf{read matrix}. Recalcula los tres paneles a partir de la entrada. Cambia una entrada y comprueba si el determinante sigue siendo uno.
+
+\textbf{random}. Elige una torsión base de cada tipo y la conjuga por una matriz aleatoria P de SL2(Z); la traza se conserva. Pulsa varias veces y mira cómo se mueven \ensuremath{\tau}, la cuerda y los puntos fijos del toro.
 
 \subsection*{Cómo leer los resultados}
-\textbf{Qué es}. Tipo, orden, traza y módulo de orbifold válido o alcance de cat map.
+\textbf{Qué es}. Tipo, orden, traza y módulo de orbifold válido, o aviso de que es una aplicación del gato.
 
 \textbf{Puntos fijos}. Puntos explícitos del toro, tipo de Smith y recuento de Lefschetz.
 
-\textbf{Disco de Klein}. El punto \ensuremath{\tau} elíptico o la cuerda de la forma invariante hiperbólica.
+\textbf{Disco de Klein}. Punto relleno: el \ensuremath{\tau} fijado por la matriz; anillo: su reducción (i o \ensuremath{\rho}). En el caso hiperbólico, la cuerda une los dos puntos fijos del borde.
 
-Las matrices de orden finito pueden definir orbifolds del toro en el módulo elíptico mostrado. Las matrices hiperbólicas son cat maps aquí, no orbifolds, y la página no hace una afirmación física sobre ellas.
-\subsection*{Ejemplo guiado: Comparar un orbifold y un cat map}
+Las matrices de orden finito pueden definir orbifolds del toro en el módulo elíptico mostrado. Las matrices hiperbólicas son aquí aplicaciones del gato (en inglés, cat maps), no orbifolds, y la página no hace una afirmación física sobre ellas.
+\subsection*{Ejemplo guiado: Comparar un orbifold y una aplicación del gato}
 \begin{enumerate}
 \item Carga Z\ensuremath{{}_{4}} y lee el punto del toro cuadrado.
 \item Carga la matriz de Arnold y lee el recuento y la cuerda del borde.
@@ -1239,8 +1242,8 @@ El caso de orden finito nombra un módulo de orbifold; el hiperbólico rechaza e
 \subsection*{Alcance y limitaciones}
 \begin{itemize}
 \item La enumeración muestra como máximo 2.000 puntos, aunque enseña el recuento exacto.
-\item El dibujo del disco es una proyección visual; las afirmaciones enteras vienen del kernel.
-\item Esta sección no asigna significado físico a los cat maps.
+\item El disco usa el modelo de Klein con el convenio de la geometría hiperbólica universal; las afirmaciones enteras vienen del núcleo de cálculo.
+\item Esta sección no asigna significado físico a las aplicaciones del gato.
 \end{itemize}
 \subsection*{Si algo no queda claro}
 \textbf{La matriz se rechaza.} Introduce dos filas de dos enteros seguros y comprueba que el determinante sea +1.

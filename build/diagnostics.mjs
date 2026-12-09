@@ -35,7 +35,7 @@ try {
   await send('Runtime.enable');await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride',{width:1380,height:1000,deviceScaleFactor:1,mobile:false});
   await send('Page.navigate',{url:url+'#s=predict'});check('offline_simulator_loaded',await ready('prModel'));
-  check('30_sections_and_builder_default',await ev(`SECTIONS.filter(s=>s.ready!==false).length===30&&PRED_S.variant==='builder'`));
+  check('31_sections_and_builder_default',await ev(`SECTIONS.filter(s=>s.ready!==false).length===31&&PRED_S.variant==='builder'`));
   await choose('higgsrate');
   check('higgs_view_and_correct_scope',await ev(`!document.getElementById('prHiggsView').hidden&&document.getElementById('prBuilderView').hidden&&PRED_SECTION.holds().includes('top KK')`));
   const initial=await ev(`({r:hdModel(HD_S),summary:document.getElementById('hdSummary').textContent})`);
